@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 35px;
+            color: #ffd369;
+        }
+
+        #time {
+            font-size: 45px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        #date {
+            font-size: 20px;
+            color: #dddddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Welcome to Our Website!</h1>
+
+        <p>Have a wonderful day!</p>
+
+        <div id="time">00:00:00</div>
+
+        <div id="date">Loading date...</div>
+    </div>
+
+    <script>
+        function displayDateTime() {
+
+            let now = new Date();
+
+            let time = now.toLocaleTimeString('en-IN');
+
+            let date = now.toLocaleDateString('en-IN', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            document.getElementById("time").innerHTML = time;
+
+            document.getElementById("date").innerHTML = date;
+        }
+
+        // Update every second
+        setInterval(displayDateTime, 1000);
+
+        // Display immediately
+        displayDateTime();
+    </script>
+
+</body>
+</html>
